@@ -77,7 +77,7 @@ assemblytics -d mummer_out.delta  -o output_assemblytics -l 10000 -min  50 -max 
 
 To convert the Assemblytics file for SV we will need SURVIVOR: We want to discard all SV impacting less than 50 bp. 
 ```bash
-SURVIVOR convertAssemblytics output_assemblytics.Assemblytics_structural_variants.bed 50 assemblytics.vcf
+SURVIVOR convertAssemblytics output_assemblytics/assemblytics_structural_variants.bed 50 assemblytics.vcf
 ```
 
 Lets count how many SV we could identify: 

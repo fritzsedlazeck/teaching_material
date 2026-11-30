@@ -27,4 +27,4 @@ pip install git+https://github.com/fakedrtom/SVAFotate.git
 # conda activate svw
 cd miniconda3/envs/svw/share/AnnotSV
 curl -O https://cstb-icube.fr/~geoffroy/Annotations/Annotations_Human_3.5.tar.gz
-tar -xzf Annotations_Human_3.4.6.tar.gz
+tar -xzf Annotations_Human_3.5.tar.gz

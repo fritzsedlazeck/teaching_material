@@ -63,7 +63,7 @@ conda activate manta
 ```
 
 Next we initiate the Manta run:
-```
+```bash
 configManta.py --bam=aligned_reads_refCrypto.sort.bam \
     --referenceFasta=/home/ubuntu/physalia_SV_workshop_data/GCF_000165345.1.fa  \
     --runDir=Out_Manta
