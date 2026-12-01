@@ -279,6 +279,41 @@ vcf_parse_support.py merge.vcf.gz | sort | uniq -c
 ```
 
 
+### 3.4 How to compare variants with truvari
+
+Now that we have our variants, how can we compare them to a different experiment/method
+
+Truvari helps to compare variant files. It is widely used to compare to the Genome in a Bottle (GIAB) SV benchmark.
+
+```bash
+truvari bench \
+    --base ${BASE} \
+    --comp ${COMP} \
+    --output ${OUT} \
+    --refdist 1000 \
+    --reference ${REF} \
+    --includebed ${BED} \
+    --passonly
+
+```
+
+Here, we compare two variant files (VCF) the `BASE` and the `COMP` wit the first one acting as a "baseline" and the second as a "comparison"
+
+A couple of interesting parameters are:  
+  1. `refdist`: wobble in the reference in which a variant can be compared, usefull in repetitive regions
+  2. `includebed`: only compares variants within specific regions in the genome
+  3. `passonly`: only compare variants that have a `PASS` filter (column 7 in the VCF file)
+
+Let us run the following command:
+
+```bash
+source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
+conda activate truvari
+
+/home/ubuntu/physalia_SV_workshop_data/human/truvari/truvari_bench.sh comparison
+```
+
+
 ## Part 4: Population level allele frequency SV annotation with SVAFotate and STIX
 
 
