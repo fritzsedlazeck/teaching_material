@@ -80,7 +80,7 @@ This should just take seconds as it initiates the folder structure and specifies
 
 ### 2. Run the analysis:
 ```bash
-python2 Out_Manta/runWorkflow.py -j 2 -m local -g 8
+python2 Out_Manta/runWorkflow.py -j 1 -m local -g 4
 ```
 
 This will launch the Manta pipeline that we previously configured. `-j` specifies the number of CPU threads (1 in our case), `-m` local indicates that it should not try to run things on different nodes or instances and `-g 30` specifies the available memory for the process in GB.
@@ -134,12 +134,12 @@ samtools index aligned_ONT_reads_Crypto.sort.bam
 Using Sniffles2 this should be a simple command like:
 
 ```bash
-sniffles -i aligned_ONT_reads_Crypto.sort.bam -v sniffles.vcf
+sniffles -i aligned_ONT_reads_Crypto.sort.bam -v sniffles.vcf --threads 1
 ```
 
 In case you had issues with the long read alignment, you ca use this example
 ```bash
-sniffles -i /home/ubuntu/physalia_SV_workshop_data/ont-reads/ont_prev.sort.bam -v sniffles.vcf
+sniffles -i /home/ubuntu/physalia_SV_workshop_data/ont-reads/ont_prev.sort.bam -v sniffles.vcf  --threads 1
 ```
 
 To check the number of SVs detected by Sniffles:
