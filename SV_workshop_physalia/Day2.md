@@ -96,6 +96,7 @@ As you can see, we have multiple VCF files. These represent the different stages
 
 Let us open quickly the output of the highest quality SV files:
 ```bash
+conda activate svw
 bcftools view Out_Manta/results/variants/diploidSV.vcf.gz > illumina.vcf
 bcftools view --no-header illumina.vcf | less -S
 ```
@@ -104,10 +105,10 @@ You can get the file here if you had difficulties:
 
 Lets count how many SV we could identify: 
 ```bash
-bcftools view --no-header /home/ubuntu/physalia_SV_workshop_data/short-reads/illumina.vcf | wc -l
+bcftools view --no-header illumina.vcf | wc -l
 
 # or if you linked the results file
-bcftools view --no-header /home/ubuntu/physalia_SV_workshop_data/short-reads/illumina_results.vcf | wc -l
+bcftools view --no-header /home/ubuntu/physalia_SV_workshop_data/short-reads/illumina.vcf | wc -l
 ```
 
 Let us all discuss the different variant types and how they are reported! 
