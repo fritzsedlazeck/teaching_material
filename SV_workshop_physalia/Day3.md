@@ -364,7 +364,7 @@ STIX is long-read based annotation resource which indexes SV-informative long-re
 
 #### 4.2.2 Let's check a couple of SVs
 ```bash
-bcftools view --no-header merge_ann_stix.vcf | cut -f 1,2,3,8,10- | sed -e "s/;STIX/\tSTIX/g" | cut -f 1,2,3,5,6,9- | less -S
+bcftools view --no-header /home/ubuntu/physalia_SV_workshop_data/human/merge_chr14_stixAnno.vcf.gz | cut -f 1,2,3,8,10- | sed -e "s/;STIX/\tSTIX/g" | cut -f 1,2,3,5,6,9- | less -S
 ```
 
 
