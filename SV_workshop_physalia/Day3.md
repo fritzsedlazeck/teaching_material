@@ -275,7 +275,7 @@ bcftools view --no-header merge.vcf.gz | less -S
 
 How many variants shared or unique for each individual
 ```bash
-vcf_parse_support.py merge.vcf.gz | sort | uniq -c 
+bcftools query -f '%INFO/SUPP_VEC' merge.vcf.gz | sort | uniq -c 
 ```
 
 
