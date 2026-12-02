@@ -418,3 +418,15 @@ bcftools view --no-header mims_mosaic.vcf.gz | wc -l
 bcftools view --no-header mims_mosaic.vcf.gz | cut -f 1,2,3,8,10 | less -S
 ```
 
+
+## Part 6: CNV calling with Spectre
+
+```bash
+spectre CNVCaller \
+    --coverage    /home/ubuntu/physalia_SV_workshop_data/human/spectre/NA11428.bed.gz \
+    --sample-id   NA11428 \
+    --output-dir  exe_NA11428 \
+    --reference   /home/ubuntu/physalia_SV_workshop_data/human/grch38.fasta.gz \
+    --snv         /home/ubuntu/physalia_SV_workshop_data/human/spectre/NA11428_snv.vcf.gz
+ ```
+ 
