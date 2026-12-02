@@ -53,7 +53,7 @@ For this exercise we will use the reference genome GRCh37. To begin to call vari
 
 
 ### 1.2 Running Sniffles2
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 We will use Sniffles to detect the signals we can obtain from abnormally mapped long-reads. To run Sniffles2, execute the following command:
 ```bash
@@ -234,7 +234,7 @@ ls /home/ubuntu/physalia_SV_workshop_data/human/*.snf
 ```
 
 ### 3.2 Running Sniffles2
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
@@ -376,7 +376,7 @@ For htis exercise, we are going to use Sniffles2 to investigate low-frequency ty
 
 
 ### 5.1 Running Sniffles2 for low frequency SVs
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
