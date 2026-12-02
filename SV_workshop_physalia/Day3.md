@@ -53,7 +53,7 @@ For this exercise we will use the reference genome GRCh37. To begin to call vari
 
 
 ### 1.2 Running Sniffles2
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 We will use Sniffles to detect the signals we can obtain from abnormally mapped long-reads. To run Sniffles2, execute the following command:
 ```bash
@@ -234,7 +234,7 @@ ls /home/ubuntu/physalia_SV_workshop_data/human/*.snf
 ```
 
 ### 3.2 Running Sniffles2
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
@@ -275,7 +275,42 @@ bcftools view --no-header merge.vcf.gz | less -S
 
 How many variants shared or unique for each individual
 ```bash
-vcf_parse_support.py merge.vcf.gz | sort | uniq -c 
+bcftools query -f '%INFO/SUPP_VEC' merge.vcf.gz | sort | uniq -c 
+```
+
+
+### 3.4 How to compare variants with truvari
+
+Now that we have our variants, how can we compare them to a different experiment/method
+
+Truvari helps to compare variant files. It is widely used to compare to the Genome in a Bottle (GIAB) SV benchmark.
+
+```bash
+truvari bench \
+    --base ${BASE} \
+    --comp ${COMP} \
+    --output ${OUT} \
+    --refdist 1000 \
+    --reference ${REF} \
+    --includebed ${BED} \
+    --passonly
+
+```
+
+Here, we compare two variant files (VCF) the `BASE` and the `COMP` wit the first one acting as a "baseline" and the second as a "comparison"
+
+A couple of interesting parameters are:  
+  1. `refdist`: wobble in the reference in which a variant can be compared, usefull in repetitive regions
+  2. `includebed`: only compares variants within specific regions in the genome
+  3. `passonly`: only compare variants that have a `PASS` filter (column 7 in the VCF file)
+
+Let us run the following command:
+
+```bash
+source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
+conda activate truvari
+
+/home/ubuntu/physalia_SV_workshop_data/human/truvari/truvari_bench.sh comparison
 ```
 
 
@@ -329,7 +364,7 @@ STIX is long-read based annotation resource which indexes SV-informative long-re
 
 #### 4.2.2 Let's check a couple of SVs
 ```bash
-bcftools view --no-header merge_ann_stix.vcf | cut -f 1,2,3,8,10- | sed -e "s/;STIX/\tSTIX/g" | cut -f 1,2,3,5,6,9- | less -S
+bcftools view --no-header /home/ubuntu/physalia_SV_workshop_data/human/merge_chr14_stixAnno.vcf.gz | cut -f 1,2,3,8,10- | sed -e "s/;STIX/\tSTIX/g" | cut -f 1,2,3,5,6,9- | less -S
 ```
 
 
@@ -341,7 +376,7 @@ For htis exercise, we are going to use Sniffles2 to investigate low-frequency ty
 
 
 ### 5.1 Running Sniffles2 for low frequency SVs
-To run Sniffles2, we will load the conda environment 'long' using the following command
+To run Sniffles2, we will load the conda environment 'svw' using the following command
 
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
@@ -383,3 +418,15 @@ bcftools view --no-header mims_mosaic.vcf.gz | wc -l
 bcftools view --no-header mims_mosaic.vcf.gz | cut -f 1,2,3,8,10 | less -S
 ```
 
+
+## Part 6: CNV calling with Spectre
+
+```bash
+spectre CNVCaller \
+    --coverage    /home/ubuntu/physalia_SV_workshop_data/human/spectre/NA11428.bed.gz \
+    --sample-id   NA11428 \
+    --output-dir  exe_NA11428 \
+    --reference   /home/ubuntu/physalia_SV_workshop_data/human/grch38.fasta.gz \
+    --snv         /home/ubuntu/physalia_SV_workshop_data/human/spectre/NA11428_snv.vcf.gz
+ ```
+ 
